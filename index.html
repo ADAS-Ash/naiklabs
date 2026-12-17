@@ -347,6 +347,22 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .detail-job {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.6;
+      margin-top: 20px;
+      max-width: 620px;
+      padding-left: 18px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .detail-job strong {
+      font-weight: 400;
+      font-style: italic;
+      color: var(--accent);
+    }
+
     .detail-body {
       font-family: var(--font-serif);
       font-size: 17px;
@@ -690,7 +706,7 @@
             <span class="project-name">Mindle</span>
             <span class="status"><span class="status-dot shipped"></span>Shipped</span>
           </div>
-          <p class="project-desc">Markdown comment collaboration for Mindle, a quiet place to read Markdown.</p>
+          <p class="project-desc">Threaded, trackable comments on Markdown files, shared with teammates and AI agents through the file itself.</p>
           <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">macOS</span></div>
         </div>
 
@@ -703,7 +719,7 @@
             <span class="project-name">Puffer Properties</span>
             <span class="status"><span class="status-dot shipped"></span>Shipped</span>
           </div>
-          <p class="project-desc">A multi-agent property acquisition system.</p>
+          <p class="project-desc">A multi-agent system that sifts, grades and models every buy-to-let listing, leaving only the judgement call.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Agents</span><span class="tag">R</span></div>
         </div>
 
@@ -716,8 +732,8 @@
             <span class="project-name">Meal Planner</span>
             <span class="status"><span class="status-dot in-progress"></span>In Progress</span>
           </div>
-          <p class="project-desc">A local-first meal planning app: build a weekly plan from your recipe library, then turn it into a consolidated, aisle-sorted grocery list.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">LLM</span></div>
+          <p class="project-desc">Plan the week from your own recipes and get one consolidated, aisle-sorted grocery list.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">Claude</span></div>
         </div>
 
         <div class="project-card" onclick="showProject('parkrun')">
@@ -729,8 +745,8 @@
             <span class="project-name">Inaugural Parkrun</span>
             <span class="status"><span class="status-dot shipped"></span>Shipped</span>
           </div>
-          <p class="project-desc">Automation that finds every parkrun launching this weekend.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div>
+          <p class="project-desc">A weekly email listing the new parkruns launching near you, sorted by distance, in time for Saturday.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span></div>
         </div>
 
         <div class="project-card" onclick="showProject('habible')">
@@ -742,7 +758,7 @@
             <span class="project-name">HA House Bible</span>
             <span class="status"><span class="status-dot shipped"></span>Private</span>
           </div>
-          <p class="project-desc">Home Assistant configuration, versioned and documented.</p>
+          <p class="project-desc">The smart home, written down: Home Assistant configuration, versioned and documented so the house can be rebuilt.</p>
           <div class="tags"><span class="tag">YAML</span><span class="tag">Home Assistant</span></div>
         </div>
       </div>
@@ -759,9 +775,11 @@
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
       </div>
       <h2 class="detail-title">Mindle</h2>
-      <p class="detail-subtitle">Markdown comment collaboration for Mindle, a quiet place to read Markdown.</p>
+      <p class="detail-subtitle">Review Markdown where it lives: comments for Mindle, a quiet place to read Markdown.</p>
+      <div class="detail-section-label">Job to be done</div>
+      <p class="detail-job"><strong>When</strong> a Markdown document needs review from teammates or an AI agent, <strong>I want to</strong> comment on the exact passage and track each comment to done, right where the document lives, <strong>so I can</strong> finish the document without moving it into another tool or losing the discussion.</p>
       <div class="detail-section-label">What it does</div>
-      <p class="detail-body">A native macOS e-reader for Markdown files, with highlighting, annotations and full GitHub Flavored Markdown support. Files open the way a book does: one column, no chrome, nothing to configure before reading.</p>
+      <p class="detail-body">Mindle is a native macOS reader for Markdown. Its collaboration layer makes it a place to review documents too: comment on a passage, assign it, label it, resolve it. The comments travel with the file on your shared drive or in git, with no accounts or server, and AI agents can join the thread over MCP.</p>
       <div class="detail-section-label">Why I built it</div>
       <p class="detail-body">Markdown lives in editors, and editors are built for writing rather than reading. Mindle exists to give long documents somewhere calm to be read.</p>
       <div class="detail-section-label screens-header"><span>Screens</span><span class="section-count">3 views</span></div>
@@ -791,7 +809,9 @@
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
       </div>
       <h2 class="detail-title">Puffer Properties</h2>
-      <p class="detail-subtitle">A multi-agent property acquisition system.</p>
+      <p class="detail-subtitle">A multi-agent system that sifts, grades and models every buy-to-let listing, leaving only the judgement call.</p>
+      <div class="detail-section-label">Job to be done</div>
+      <p class="detail-job"><strong>When</strong> new properties come to market in our target area, <strong>I want to</strong> know quickly which are worth a viewing and an offer, and why, <strong>so I can</strong> grow the portfolio with good deals while spending my time only on decisions, not spreadsheets.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">Puffer runs a multi-agent acquisition system. Every listing we consider is sifted, graded for condition, modelled for cost and yield, and given a verdict against fixed targets — before anyone looks at it.</p>
       <div class="detail-section-label">Why I built it</div>
@@ -823,9 +843,11 @@
         <span class="status"><span class="status-dot in-progress"></span>In Progress</span>
       </div>
       <h2 class="detail-title">Meal Planner</h2>
-      <p class="detail-subtitle">A local-first meal planning app: build a weekly plan from your recipe library, then turn it into a consolidated, aisle-sorted grocery list.</p>
+      <p class="detail-subtitle">From recipes to shopping list in minutes.</p>
+      <div class="detail-section-label">Job to be done</div>
+      <p class="detail-job"><strong>When</strong> it's time to sort out the week's meals and the food shop, <strong>I want to</strong> go from “what shall we eat?” to a complete, sensible shopping list in a few minutes, <strong>so I can</strong> shop once, waste less and stop having the same conversation every evening.</p>
       <div class="detail-section-label">What it does</div>
-      <p class="detail-body">A local-first meal planning app. Build a weekly plan from your recipe library, then turn it into a consolidated, aisle-sorted grocery list.</p>
+      <p class="detail-body">Meal Planner keeps the recipes you actually cook, imports new ones from a link or a photo, and turns the week's plan into a single shopping list: scaled to your household, merged across recipes with proper unit maths and sorted by aisle. The whole household can check the plan and tick off the list from Telegram.</p>
       <div class="detail-section-label">Why I built it</div>
       <p class="detail-body">Weekly planning is a chore with a fixed shape, which makes it a good thing to automate end to end.</p>
       <div class="detail-section-label screens-header"><span>Screens</span><span class="section-count">3 views</span></div>
@@ -840,7 +862,7 @@
         <div class="info-row"><span class="info-label">Visibility</span><span class="info-value">Private</span></div>
         <div class="info-row"><span class="info-label">Source</span><span class="info-value">Private repository</span></div>
       </div>
-      <div class="tags" style="margin-top:20px"><span class="tag">Python</span><span class="tag">LLM</span></div>
+      <div class="tags" style="margin-top:20px"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">Claude</span></div>
       <div class="cta-btn private">Private Repository</div>
     </div>
 
@@ -855,9 +877,11 @@
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
       </div>
       <h2 class="detail-title">Inaugural Parkrun</h2>
-      <p class="detail-subtitle">Automation that finds every parkrun launching this weekend.</p>
+      <p class="detail-subtitle">Never miss a parkrun first event.</p>
+      <div class="detail-section-label">Job to be done</div>
+      <p class="detail-job"><strong>When</strong> I'm planning my Saturday parkrun, <strong>I want to</strong> know about any brand-new course launching within reach, <strong>so I can</strong> be there for its very first run instead of hearing about it afterwards.</p>
       <div class="detail-section-label">What it does</div>
-      <p class="detail-body">A simple automation capability identifying new parkruns being launched this weekend.</p>
+      <p class="detail-body">New parkrun courses launch every week, and the announcements are scattered. The scanner watches the full events list, spots the brand-new courses, checks whether their first run is this weekend and emails you the ones within reach every Friday evening.</p>
       <div class="detail-section-label">Why I built it</div>
       <p class="detail-body">Inaugural events are announced in scattered places. One scheduled job collects them into a single answer.</p>
       <div class="detail-section-label screens-header"><span>Screens</span><span class="section-count">2 views</span></div>
@@ -871,7 +895,7 @@
         <div class="info-row"><span class="info-label">Visibility</span><span class="info-value">Private</span></div>
         <div class="info-row"><span class="info-label">Source</span><span class="info-value">Private repository</span></div>
       </div>
-      <div class="tags" style="margin-top:20px"><span class="tag">Python</span><span class="tag">Automation</span></div>
+      <div class="tags" style="margin-top:20px"><span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span></div>
       <div class="cta-btn private">Private Repository</div>
     </div>
 
@@ -887,6 +911,8 @@
       </div>
       <h2 class="detail-title">HA House Bible</h2>
       <p class="detail-subtitle">Home Assistant configuration, versioned and documented.</p>
+      <div class="detail-section-label">Job to be done</div>
+      <p class="detail-job"><strong>When</strong> something in the smart home breaks, needs changing or the hardware dies, <strong>I want to</strong> know exactly how it was set up and why, <strong>so I can</strong> fix or rebuild it in an evening instead of starting from scratch.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">A backup and reference for a Home Assistant install — automations, dashboards and integrations kept under version control with the reasoning written down alongside.</p>
       <div class="detail-section-label">Why I built it</div>
@@ -1058,6 +1084,7 @@
 
           <div class="detail-section-label" style="margin-top:48px">Approach</div>
           <p class="about-body">Every project here is built quickly and deliberately kept small. They were designed to automate or fix items in daily life, so we can spend more time on things that matter.</p>
+          <p class="about-body">Each one starts with the job to be done: who it's for, the moment it helps, and what "done" looks like. That one statement drives everything else, from the code to the copy on this page. The bigger projects also get a working-backwards press release and FAQ before they're built.</p>
         </div>
 
         <div>
