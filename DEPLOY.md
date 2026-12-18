@@ -137,7 +137,7 @@ Create `index.html` in the project directory. Every project page follows this st
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PROJECT_NAME</title>
+  <title>PROJECT_NAME — by NaikLabs</title>
 
   <!-- OG tags — update after generating preview.png -->
   <meta property="og:title"       content="PROJECT_NAME">
@@ -179,13 +179,14 @@ Create `index.html` in the project directory. Every project page follows this st
     .tag { font-family: var(--font-mono); font-size: 12px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); }
     footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-muted); }
     footer a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+    .powered { font-size: 10px; font-weight: 400; color: var(--text-muted); margin-left: 6px; }
     @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } .container { padding: 32px 16px 48px; } }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>PROJECT_NAME</h1>
+      <h1>PROJECT_NAME<span class="powered">by NaikLabs</span></h1>
       <p>PROJECT_TAGLINE</p>
     </div>
     <section>
@@ -209,7 +210,7 @@ Create `index.html` in the project directory. Every project page follows this st
       <span class="tag">TECH_1</span>
       <span class="tag">TECH_2</span>
     </div>
-    <footer><p>A <a href="https://naiklabs.dev">Naik Labs</a> project</p></footer>
+    <footer><p>Powered by <a href="https://naiklabs.dev">NaikLabs</a></p></footer>
   </div>
 </body>
 </html>
@@ -323,13 +324,148 @@ Platforms cache the first preview they see — always validate first.
 
 ---
 
-### Step 9: Update the portfolio
+### Step 9: Verify NaikLabs branding
 
-Update the project card in `~/Documents/GitHub/naiklabs/index.html` to link to `https://PROJECT_SUBDOMAIN.naiklabs.dev`. The card description is the JTBD one-liner, and the detail page opens with the "Job to be done" statement, then the elevator pitch. Redeploy the main naiklabs site.
+Every page deployed under `naiklabs.dev` must carry **NaikLabs** branding in three places:
+
+| Location | What to check | Example |
+|---|---|---|
+| **Page title** | `<title>` ends with `— by NaikLabs` | `<title>Meal Planner — by NaikLabs</title>` |
+| **Header / logo** | Small "by NaikLabs" label next to the project name | `<span class="powered">by NaikLabs</span>` |
+| **Footer** | "Powered by NaikLabs" with a link to naiklabs.dev | `Powered by <a href="https://naiklabs.dev">NaikLabs</a>` |
+
+```bash
+PAGE=$(curl -s https://PROJECT_SUBDOMAIN.naiklabs.dev)
+
+echo "$PAGE" | grep -qi "<title>.*by NaikLabs" \
+  && echo "✓ Title branding" \
+  || echo "✗ MISSING — <title> must end with '— by NaikLabs'"
+
+echo "$PAGE" | grep -qi 'class="powered".*by NaikLabs' \
+  && echo "✓ Header branding" \
+  || echo "✗ MISSING — header needs <span class=\"powered\">by NaikLabs</span>"
+
+echo "$PAGE" | grep -qi "powered by.*naiklabs" \
+  && echo "✓ Footer branding" \
+  || echo "✗ MISSING — footer needs 'Powered by NaikLabs'"
+```
+
+**Do not deploy if any branding check fails.**
 
 ---
 
-### Step 10: Subsequent deploys
+### Step 10: Update the portfolio
+
+The holding page at `~/Documents/GitHub/naiklabs/index.html` needs two additions: a **card** in the projects grid and a **detail page** section. Then redeploy.
+
+#### 10a. Add the project card
+
+Find the `<div class="projects-grid">` block. Add a new card at the end (before the closing `</div>`). Update the card number (`06`, `07`, etc.), the `onclick` target, hero style, status, and tags:
+
+```html
+<div class="project-card" onclick="showProject('PROJECT_SLUG')">
+  <div class="project-card-hero muted">
+    <!-- Hero styles: "dark" (black), "accent" (red), "muted" (grey) -->
+    <span class="card-num">06</span>
+    <span class="card-title">PROJECT_NAME</span>
+  </div>
+  <div class="project-meta">
+    <span class="project-name">PROJECT_NAME</span>
+    <span class="status">
+      <!-- Status dots: "shipped", "in-progress", "archived" -->
+      <span class="status-dot shipped"></span>Shipped
+    </span>
+  </div>
+  <p class="project-desc">JTBD_ONE_LINER</p>
+  <div class="tags">
+    <span class="tag">TECH_1</span>
+    <span class="tag">TECH_2</span>
+  </div>
+</div>
+```
+
+The card description is the one-liner from the project's JTBD marketing kit (Step 0).
+
+Also update the `<span class="section-count">` text (e.g. "5 entries" → "6 entries").
+
+#### 10b. Add the detail page
+
+Add a new detail section **after** the last `<!-- PROJECT DETAIL -->` block and **before** the `<!-- RESUME PAGE -->` comment:
+
+```html
+<!-- PROJECT DETAIL: PROJECT_NAME -->
+<div id="page-PROJECT_SLUG" class="page">
+  <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
+  <div class="detail-hero muted">
+    <!-- Match the hero style from the card above -->
+    <span class="card-num">06</span>
+    <span class="card-title">PROJECT_NAME</span>
+  </div>
+  <div class="detail-status">
+    <span class="status"><span class="status-dot shipped"></span>Shipped</span>
+  </div>
+  <h2 class="detail-title">PROJECT_NAME</h2>
+  <p class="detail-subtitle">PROJECT_TAGLINE</p>
+  <div class="detail-section-label">Job to be done</div>
+  <p class="detail-job"><strong>When</strong> …, <strong>I want to</strong> …, <strong>so I can</strong> ….</p>
+  <!-- PROJECT_JOB from the JTBD, with the three lead-ins wrapped in <strong> -->
+  <div class="detail-section-label">What it does</div>
+  <p class="detail-body">WHAT_IT_DOES — the elevator pitch from the JTBD, then 1 paragraph of detail.</p>
+  <div class="detail-section-label">Why I built it</div>
+  <p class="detail-body">WHY_I_BUILT_IT — 1-2 paragraphs.</p>
+  <div class="detail-section-label screens-header">
+    <span>Screens</span><span class="section-count">N views</span>
+  </div>
+  <div class="screens-grid">
+    <div><div class="screen-slot">Image Slot</div><p class="screen-label">View 1</p></div>
+    <div><div class="screen-slot">Image Slot</div><p class="screen-label">View 2</p></div>
+  </div>
+  <div class="info-table">
+    <div class="info-row"><span class="info-label">Status</span><span class="info-value">Shipped</span></div>
+    <div class="info-row"><span class="info-label">Year</span><span class="info-value">2026</span></div>
+    <div class="info-row"><span class="info-label">Visibility</span>
+      <span class="info-value">Public</span>
+      <!-- Use "Private" if no public site -->
+    </div>
+    <div class="info-row"><span class="info-label">Source</span>
+      <span class="info-value">
+        <!-- Public repo: -->
+        <a href="https://github.com/ADAS-Ash/PROJECT_SLUG" target="_blank" rel="noopener">github.com/ADAS-Ash/PROJECT_SLUG</a>
+        <!-- Private repo: just text "Private repository" -->
+      </span>
+    </div>
+  </div>
+  <div class="tags" style="margin-top:20px">
+    <span class="tag">TECH_1</span>
+    <span class="tag">TECH_2</span>
+  </div>
+  <!-- Public project with a live site: -->
+  <a class="cta-btn" href="https://PROJECT_SUBDOMAIN.naiklabs.dev" target="_blank" rel="noopener">Visit PROJECT_NAME</a>
+  <!-- Private project: -->
+  <!-- <div class="cta-btn private">Private Repository</div> -->
+</div>
+```
+
+#### 10c. Redeploy the main site
+
+```bash
+cd ~/Documents/GitHub/naiklabs
+npx --yes wrangler@latest pages deploy . --project-name naiklabs --commit-dirty=true
+```
+
+#### Checklist
+
+- [ ] Card description is the JTBD one-liner; the detail page opens with the job statement
+- [ ] Card number is sequential and unique
+- [ ] `onclick` id matches the detail section's `id="page-..."` (both use `PROJECT_SLUG`)
+- [ ] Section count updated ("N entries")
+- [ ] Detail section placed before `<!-- RESUME PAGE -->`
+- [ ] CTA button points to the live subdomain (or shows "Private Repository")
+- [ ] Main site redeployed
+
+---
+
+### Step 11: Subsequent deploys
 
 ```bash
 cd ~/Documents/GitHub/naiklabs/projects/PROJECT_SLUG
@@ -348,6 +484,8 @@ npx --yes wrangler@latest pages deploy . --project-name PROJECT_SUBDOMAIN-naikla
 | Mindle | `mindle.naiklabs.dev` | `mindle-naiklabs` | Not started | ✅ | ✅ |
 | Puffer Properties | `pufferproperties.co.uk` | *(separate)* | Live | ✅ | ✅ |
 | Meal Planner | `mealplanner.naiklabs.dev` | `mealplanner-naiklabs` | Not started | ✅ | ✅ |
+| GPX Exporter | `gpxexporter.naiklabs.dev` | `gpxexporter-naiklabs` | Live | ✅ (in this repo) | — |
+| Crossword Generator | — | Docker self-hosted | Live (Docker) | ✅ | ✅ |
 | HA House Bible | — | — | Private, no public page | ✅ (in this repo) | — |
 
 ---
@@ -697,30 +835,273 @@ Add GA4 alongside the Ads tag — one gtag snippet, two `config` lines:
 
 ## Optional: Monetisation (earning from traffic)
 
-### Google AdSense
+A tiered approach — stack multiple revenue streams per project. Not every tier fits every project; pick what's natural for each.
 
-For content-heavy pages with traffic. Add to `<head>`:
+### NaikLabs AdSense account
+
+**Publisher ID:** `ca-pub-1163230166986964`
+
+One account covers all `*.naiklabs.dev` subdomains. Each subdomain needs Google to crawl and approve it, but the publisher ID is the same everywhere.
+
+#### Per-project setup
+
+**1. Add to the project's `<head>`:**
 
 ```html
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+<meta name="google-adsense-account" content="ca-pub-1163230166986964">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1163230166986964"
   crossorigin="anonymous"></script>
 ```
 
-**Requirements for approval:** substantial original content, privacy policy page, `ads.txt` at domain root, no copyrighted content. Can take days to weeks.
+**2. Add `ads.txt` at the domain/project root** (Vite: `public/ads.txt`, static sites: root):
 
-**Performance impact:** AdSense significantly slows page load. Consider only for content-heavy pages, not landing pages.
+```
+google.com, pub-1163230166986964, DIRECT, f08c47fec0942fa0
+```
 
-### Alternatives
+**3. Verify it's accessible:** `curl https://SUBDOMAIN.naiklabs.dev/ads.txt`
+
+**4. Cloudflare note:** If AdSense verification fails, the Cloudflare challenge page may be blocking Google's crawler. In Cloudflare dashboard → Security → WAF, add a rule to allow user agents containing `Googlebot` or `Mediapartners-Google`.
+
+#### Ad placement guidelines
+
+| Position | Format | When to use |
+|---|---|---|
+| Below main form/input | Horizontal banner | Before results load |
+| Sidebar (desktop only) | Rectangle (300x250) | Alongside content |
+| Below results/content | Horizontal banner | After the user has engaged |
+
+Never place ads on or over interactive content. Hide sidebar ads on mobile.
+
+#### Performance impact
+
+AdSense adds ~200-400ms to page load. Only add it to pages where users spend time (puzzle solvers, tools, readers), not landing pages or portfolio pages.
+
+### Tier 1: Donations (zero effort, immediate)
+
+Add a "Support this project" link. Best for projects with engaged users who come back.
+
+| Platform | Payout | Setup |
+|---|---|---|
+| **Buy Me a Coffee** | Instant to bank | [buymeacoffee.com/naiklabs](https://buymeacoffee.com/naiklabs) |
+| **Ko-fi** | Instant via PayPal/Stripe | Alternative if BMC isn't available in a region |
+| **GitHub Sponsors** | Monthly | Good for open-source repos |
+
+**NaikLabs BMC URL:** `https://buymeacoffee.com/naiklabs`
+
+#### Where to place donation CTAs
+
+1. **Footer** — always-visible, low-friction pill button
+2. **During loading/waiting** — user has dead time, prime moment to ask
+3. **Post-completion banner** — user just got value, natural gratitude moment
+4. **README** — for developer-facing projects
+
+#### Implementation pattern (React)
+
+The crossword-generator has reusable components: `SupportBanner.jsx` (post-completion), `LoadingOverlay.jsx` (during wait), and a footer button. Copy and adapt the pattern.
+
+### Tier 2: Amazon Affiliates (contextual product recommendations)
+
+Earn 1-4% commission by recommending products relevant to what the user is doing. The key is relevance — recommend things the user would naturally buy.
+
+#### Setup
+
+1. Sign up at [affiliate-program.amazon.co.uk](https://affiliate-program.amazon.co.uk/) (UK) or [affiliate-program.amazon.com](https://affiliate-program.amazon.com/) (US)
+2. Get your Associates tag (e.g. `naiklabs-21`)
+3. Build links using the format: `https://www.amazon.co.uk/dp/ASIN?tag=naiklabs-21`
+
+#### Per-project affiliate ideas
+
+| Project | Products to recommend | Placement |
+|---|---|---|
+| **Crossword Generator** | Crossword puzzle books, pen sets, crossword dictionaries, desk pads, puzzle magazines | Post-completion banner: "Enjoyed this? Try these puzzle books" |
+| **Inaugural Parkrun** | Running shoes, running gels/nutrition, GPS watches, running belts, hi-vis vests, foam rollers | Results page: "Gear up for your first parkrun" |
+| **Meal Planner** | Kitchen scales, meal prep containers, recipe books, spice sets, slow cookers | After generating a plan: "Stock up for the week" |
+| **GPX Exporter** | GPS watches (Garmin, Coros), bike computers, phone mounts, running headphones | Near export/download: "Track your next adventure" |
+
+#### Implementation pattern
+
+A simple `AffiliateBar` component — shows 2-3 product cards after the user has received value. Keep it clearly labelled ("We may earn from purchases") for FTC/ASA compliance.
+
+```jsx
+// Minimal affiliate link component
+function AffiliateLink({ href, title, context }) {
+  return (
+    <a href={href} target="_blank" rel="noopener sponsored">
+      {title}
+    </a>
+  );
+}
+```
+
+#### Compliance
+
+- **UK (ASA):** Must label as "ad" or "affiliate link"
+- **US (FTC):** Must disclose the affiliate relationship
+- Add a one-liner near affiliate links: *"As an Amazon Associate, NaikLabs earns from qualifying purchases."*
+- Add this to your privacy policy page
+
+#### Revenue expectations
+
+- Commission: 1-4% depending on category (books ~4%, electronics ~1-3%)
+- Cookie window: 24 hours (if user buys anything within 24h, you earn)
+- Realistic monthly: $5-50 at modest traffic levels, but compounds across projects
+
+### Tier 3: BYOK — Bring Your Own Key (cost elimination)
+
+For AI-powered projects where each request costs inference money. Users provide their own API keys so generation costs nothing to you.
+
+**Already implemented in:** Crossword Generator
+
+#### Pattern
+
+- Frontend: Settings modal with API key inputs, stored in `localStorage` only
+- Backend: Accept `X-User-API-Key` and `X-User-Provider` headers, use user's key for that request
+- Rate limit free-tier users (e.g. 5/day), unlimited for BYOK
+- Never log or persist user keys server-side
+
+#### Rate limiting as funnel
+
+Rate limiting naturally drives heavy users toward BYOK or donations:
+
+```
+Free user hits limit → Message: "You've used your 5 free puzzles today.
+  → Add your own API key for unlimited access (⚙️ Settings)
+  → Or support us to keep the free tier running (☕ Buy Me a Coffee)"
+```
+
+### Tier 4: Newsletter with ad marketplace (passive, scales)
+
+A weekly or biweekly email digest with automatically-filled ad slots. The newsletter platform handles sponsor matching — you just write content.
+
+| Platform | Built-in ads | Free tier | Best for |
+|---|---|---|---|
+| **Beehiiv** | Ad marketplace (auto-matched sponsors) | 2,500 subscribers | Best ad revenue |
+| **ConvertKit** | Sponsor network | 10,000 subscribers | Creator-focused |
+| **Buttondown** | Sponsor slots | 100 subscribers | Minimal, dev-friendly |
+
+#### Per-project newsletter ideas
+
+| Project | Newsletter concept | Frequency |
+|---|---|---|
+| **Crossword Generator** | "Puzzle of the Week" — a themed crossword + fun facts | Weekly |
+| **Inaugural Parkrun** | "New parkruns this month" — upcoming inaugural events | Monthly |
+| **Meal Planner** | "This week's meal plan" — seasonal recipes + shopping list | Weekly |
+
+#### Email ad equivalents (the "AdSense for email" question)
+
+There's no Google AdSense for email. The equivalents are:
+
+| Service | How it works | Revenue model |
+|---|---|---|
+| **Beehiiv Ad Network** | Auto-inserts sponsor blocks in your newsletter | Per-open, per-click |
+| **Swapstack** | Marketplace connecting writers with advertisers | Per-placement deals |
+| **SparkLoop** | Get paid when you recommend other newsletters | Per-referral |
+| **Paved** | Premium newsletter ad marketplace | CPM-based |
+
+Beehiiv is the easiest — sign up, enable the ad network, and they fill slots in your emails automatically. You earn per-open and per-click.
+
+### Tier 5: Premium tier (recurring revenue)
+
+A paid subscription that removes ads, lifts rate limits, and adds features. Implement with Stripe via Cloudflare Functions.
+
+| Feature | Free | Premium |
+|---|---|---|
+| Puzzles per day | 5 | Unlimited |
+| Ads | Yes | No |
+| PDF export | No | Yes |
+| Saved puzzle history | No | Yes |
+| Priority generation | No | Yes |
+
+#### Pricing guidance
+
+- **$3-5/month** or **$30-50/year** for utility tools
+- Annual discount (2 months free) drives commitment
+- Stripe Checkout handles the payment page — no card form on your site
+
+#### Implementation
+
+Use Stripe Checkout (redirect-based, no card fields on your site):
+
+1. Create products/prices in Stripe Dashboard
+2. Cloudflare Function creates a Checkout Session and redirects
+3. Webhook Function receives `checkout.session.completed`, stores subscription in D1/KV
+4. Frontend checks subscription status via API, conditionally shows ads/limits
+
+### Revenue stack per project
+
+| Revenue stream | Setup effort | Monthly revenue (est.) | Best at |
+|---|---|---|---|
+| Donations (BMC) | 1 hour | $5-30 | Any traffic |
+| AdSense | 2 hours + approval wait | $10-100 | 1k+ monthly visits |
+| Amazon Affiliates | 2-3 hours | $5-50 | Users in buying mindset |
+| BYOK | 4-6 hours | Saves $10-50 in costs | AI-powered projects |
+| Newsletter + ads | 4-6 hours + ongoing content | $20-200 | 500+ subscribers |
+| Premium (Stripe) | 1-2 days | $50-500 | Engaged repeat users |
+
+**Recommended order:** Donations → AdSense → Affiliates → BYOK (if applicable) → Newsletter → Premium. Each tier builds on the traffic and engagement of the previous ones.
+
+### Ad network alternatives to AdSense
 
 | Service | Min traffic | Payout threshold | Notes |
 |---|---|---|---|
 | **Carbon Ads** | Developer audience | Via network | Clean single-ad format, good for dev tools |
 | **Media.net** | None | $100 | Yahoo/Bing contextual ads |
-| **Buy Me a Coffee / Ko-fi** | None | None | Donation link, zero effort |
-| **GitHub Sponsors** | None | None | For open source projects |
-| **Stripe** | None | Configurable | One-off or subscription via Cloudflare Functions |
+| **EthicalAds** | Developer audience | $50 | Privacy-focused, no tracking |
+| **Ezoic** | None (was 10k/mo) | $20 | AI-optimized ad placement |
+| **Monumetric** | 10k page views/mo | Net-60 | Higher RPM than AdSense |
 
-For early-stage projects, a donation link is more appropriate than ads on a page with 50 visitors.
+For early-stage projects, donations + affiliate links are more appropriate than ads on a page with 50 visitors. Add AdSense once a project consistently gets 1k+ monthly visits.
+
+---
+
+## Optional: Demo GIFs (for portfolio + README)
+
+Animated GIF demos show a project in action without requiring the viewer to visit the live site. Used on the naiklabs.dev portfolio detail pages and in project READMEs.
+
+### Approach: HTML artifact → screen recording → GIF
+
+1. **Build an auto-cycling HTML presentation** as a Claude artifact. Structure it as a single-viewport slideshow that cycles through the project's key states:
+   - Title / intro
+   - Problem statement
+   - Trigger or activation (e.g. cron fires)
+   - Pipeline or process animation
+   - Terminal / log output (lines appearing one by one)
+   - Results or output
+   - Notification (email, SMS, push)
+   - CTA with link to live site
+
+2. **Design the presentation:**
+   - Full-viewport scenes, one visible at a time
+   - Auto-advance with per-scene durations (3–6 seconds each)
+   - Nav dots on the right edge for manual navigation
+   - Replay button at bottom-right
+   - Keyboard support (arrow keys, spacebar)
+   - Animations within scenes (pipeline steps lighting up, log lines appearing, table rows sliding in)
+   - Use the project's own data and terminology — not generic placeholders
+
+3. **Record with Chrome extension GIF creator:**
+   - Open the artifact URL in Chrome
+   - Start recording, click Replay, capture screenshots through the full cycle
+   - Export with overlays disabled (`showClickIndicators: false`, `showActionLabels: false`, `showProgressBar: false`, `showWatermark: false`)
+   - Quality setting: 5 (lower = better quality)
+
+4. **Add to the project repo** as `<project>-demo.gif` and reference from the portfolio detail page.
+
+### Style guidelines
+
+- Dark-first palette works best for GIFs (less banding, smaller file size)
+- Use the project's own accent colour (parkrun green, crossword blue, etc.)
+- Monospace font for terminal/data scenes, display serif for titles
+- Keep total cycle under 40 seconds
+- Target under 1 MB for the GIF (reduce frame count or dimensions if needed)
+
+### Existing demos
+
+| Project | Demo file | Artifact |
+|---|---|---|
+| Inaugural Parkrun Scanner | `parkrun-scanner-demo.gif` (382 KB) | Auto-cycling 8-scene presentation |
+| Crossword Generator | `crossword-demo.gif` (1.4 MB) | Screen recording of puzzle flow |
 
 ---
 
@@ -846,6 +1227,7 @@ Stagger list items by ~11 frames. Nothing under 24px at this resolution.
 - [ ] Set up custom subdomain
 - [ ] Run `status.sh`
 - [ ] Validate OG on LinkedIn Post Inspector
+- [ ] Verify NaikLabs branding (title, header logo, footer)
 - [ ] Update portfolio card on naiklabs.dev
 
 ### If the project sends email
