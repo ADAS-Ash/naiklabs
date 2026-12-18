@@ -1,6 +1,6 @@
-# Naik Labs — Project Deployment Playbook
+# NaikLabs — Project Deployment Playbook
 
-Reusable instruction set for taking any Naik Labs project from localhost to a live subdomain on `naiklabs.dev`. Built on [jhammant/ship-what-you-built](https://github.com/jhammant/ship-what-you-built).
+Reusable instruction set for taking any NaikLabs project from localhost to a live subdomain on `naiklabs.dev`. Built on [jhammant/ship-what-you-built](https://github.com/jhammant/ship-what-you-built).
 
 ---
 
@@ -62,7 +62,7 @@ Run these steps for each project. Replace the placeholders:
 | `PROJECT_SLUG` | inaugural-parkrun |
 | `PROJECT_SUBDOMAIN` | inauguralparkrun |
 | `PROJECT_TAGLINE` | Find parkruns running their first-ever event near you |
-| `PROJECT_ACCENT` | `#b5432a` (Naik Labs red) or project-specific colour |
+| `PROJECT_ACCENT` | `#b5432a` (NaikLabs red) or project-specific colour |
 
 ---
 
@@ -175,7 +175,7 @@ Create `index.html` in the project directory. Every project page follows this st
       <span class="tag">TECH_1</span>
       <span class="tag">TECH_2</span>
     </div>
-    <footer><p>A <a href="https://naiklabs.dev">Naik Labs</a> project</p></footer>
+    <footer><p>A <a href="https://naiklabs.dev">NaikLabs</a> project</p></footer>
   </div>
 </body>
 </html>
@@ -631,7 +631,7 @@ Get `CONVERSION_LABEL` from Google Ads → Goals → Conversions → Create → 
 
 ### Campaign setup
 
-For Naik Labs projects, use **Search campaigns**:
+For NaikLabs projects, use **Search campaigns**:
 
 1. New campaign → Leads or Website traffic → Search
 2. Daily budget: $2-5/day to test
@@ -879,4 +879,4 @@ Base cost for a project with no ads or SMS: **$0/month** beyond the shared domai
 
 ---
 
-*Based on [ship-what-you-built](https://github.com/jhammant/ship-what-you-built) by Jon Hammant. Adapted for Naik Labs, August 2026.*
+*Based on [ship-what-you-built](https://github.com/jhammant/ship-what-you-built) by Jon Hammant. Adapted for NaikLabs, August 2026.*
