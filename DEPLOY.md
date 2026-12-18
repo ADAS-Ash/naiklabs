@@ -2,6 +2,8 @@
 
 Reusable instruction set for taking any Naik Labs project from localhost to a live subdomain on `naiklabs.dev`. Built on [jhammant/ship-what-you-built](https://github.com/jhammant/ship-what-you-built).
 
+Every project starts with its **job to be done** (Step 0). The page, the tagline, the OG preview, the launch video and the ad keywords all come from it.
+
 ---
 
 ## Prerequisites (one-time setup)
@@ -63,6 +65,31 @@ Run these steps for each project. Replace the placeholders:
 | `PROJECT_SUBDOMAIN` | inauguralparkrun |
 | `PROJECT_TAGLINE` | Find parkruns running their first-ever event near you |
 | `PROJECT_ACCENT` | `#b5432a` (Naik Labs red) or project-specific colour |
+| `PROJECT_JOB` | When I'm planning my Saturday parkrun, I want to know about any brand-new course launching within reach, so I can be there for its very first run |
+
+`PROJECT_TAGLINE` and `PROJECT_JOB` come from the project's `docs/JTBD.md` (Step 0). Don't invent them here.
+
+---
+
+### Step 0: Write the job to be done
+
+Before the page, write the project's job to be done as an executive summary. It is the core of the marketing: every public line about the project comes from it.
+
+1. In the project's own repo, copy [`docs/templates/JTBD.md`](docs/templates/JTBD.md) to `docs/JTBD.md` and fill it in: the job statement ("When …, I want to …, so I can …"), who hires it, what they use today, the struggling moments, what "done" looks like, and the marketing kit.
+2. **Bigger projects** also get a working-backwards PR/FAQ: copy [`docs/templates/PRFAQ.md`](docs/templates/PRFAQ.md) to `docs/PRFAQ.md`. "Bigger" means any of: a multi-phase roadmap, users beyond the household, a public launch or monetisation, or roughly 5,000+ lines of code.
+3. Open the repo's README with a "Job to be done" section (the statement plus links), and add the "Job to be done" section to the repo's `CLAUDE.md` so future work keeps it current.
+4. If the project is public, add its line to [`docs/jtbd/README.md`](docs/jtbd/README.md).
+
+Where the copy goes:
+
+| JTBD marketing kit | Used for |
+|---|---|
+| Job statement | `PROJECT_JOB`: the page's "The job" section; the portfolio detail page |
+| Tagline | `PROJECT_TAGLINE`: page header, `og:description`, OG image subtitle |
+| One-liner | Portfolio card, GitHub repo description |
+| Elevator pitch | The page's "What is this?" section |
+| Problem line | Launch video beat 1 |
+| Search keywords | Google Ads keywords, page `<title>` |
 
 ---
 
@@ -86,8 +113,11 @@ Create `index.html` in the project directory. Every project page follows this st
 │  Title                          │
 │  Tagline                        │
 │─────────────────────────────────│
+│  The job                        │
+│  [JTBD statement, from Step 0]  │
+│─────────────────────────────────│
 │  What is this?                  │
-│  [1-2 paragraph explanation]    │
+│  [Elevator pitch from the JTBD] │
 │─────────────────────────────────│
 │  How it works                   │
 │  [Numbered steps / pipeline]    │
@@ -160,8 +190,12 @@ Create `index.html` in the project directory. Every project page follows this st
       <p>PROJECT_TAGLINE</p>
     </div>
     <section>
+      <h2>The job</h2>
+      <p>PROJECT_JOB.</p>
+    </section>
+    <section>
       <h2>What is this?</h2>
-      <p>WHAT_IT_DOES — 1-2 paragraphs explaining the project.</p>
+      <p>WHAT_IT_DOES — the elevator pitch from the JTBD marketing kit, 1-2 paragraphs.</p>
     </section>
     <section>
       <h2>How it works</h2>
@@ -342,13 +376,15 @@ Find the `<div class="projects-grid">` block. Add a new card at the end (before 
       <span class="status-dot shipped"></span>Shipped
     </span>
   </div>
-  <p class="project-desc">PROJECT_TAGLINE</p>
+  <p class="project-desc">JTBD_ONE_LINER</p>
   <div class="tags">
     <span class="tag">TECH_1</span>
     <span class="tag">TECH_2</span>
   </div>
 </div>
 ```
+
+The card description is the one-liner from the project's JTBD marketing kit (Step 0).
 
 Also update the `<span class="section-count">` text (e.g. "5 entries" → "6 entries").
 
@@ -370,8 +406,11 @@ Add a new detail section **after** the last `<!-- PROJECT DETAIL -->` block and 
   </div>
   <h2 class="detail-title">PROJECT_NAME</h2>
   <p class="detail-subtitle">PROJECT_TAGLINE</p>
+  <div class="detail-section-label">Job to be done</div>
+  <p class="detail-job"><strong>When</strong> …, <strong>I want to</strong> …, <strong>so I can</strong> ….</p>
+  <!-- PROJECT_JOB from the JTBD, with the three lead-ins wrapped in <strong> -->
   <div class="detail-section-label">What it does</div>
-  <p class="detail-body">WHAT_IT_DOES — 1-2 paragraphs.</p>
+  <p class="detail-body">WHAT_IT_DOES — the elevator pitch from the JTBD, then 1 paragraph of detail.</p>
   <div class="detail-section-label">Why I built it</div>
   <p class="detail-body">WHY_I_BUILT_IT — 1-2 paragraphs.</p>
   <div class="detail-section-label screens-header">
@@ -416,6 +455,7 @@ npx --yes wrangler@latest pages deploy . --project-name naiklabs --commit-dirty=
 
 #### Checklist
 
+- [ ] Card description is the JTBD one-liner; the detail page opens with the job statement
 - [ ] Card number is sequential and unique
 - [ ] `onclick` id matches the detail section's `id="page-..."` (both use `PROJECT_SLUG`)
 - [ ] Section count updated ("N entries")
@@ -438,15 +478,15 @@ npx --yes wrangler@latest pages deploy . --project-name PROJECT_SUBDOMAIN-naikla
 
 ## Project registry
 
-| Project | Subdomain | CF Project Name | Status |
-|---|---|---|---|
-| Inaugural Parkrun | `inauguralparkrun.naiklabs.dev` | `inauguralparkrun-naiklabs` | Live |
-| Mindle | `mindle.naiklabs.dev` | `mindle-naiklabs` | Not started |
-| Puffer Properties | `pufferproperties.co.uk` | *(separate)* | Live |
-| Meal Planner | `mealplanner.naiklabs.dev` | `mealplanner-naiklabs` | Not started |
-| GPX Exporter | `gpxexporter.naiklabs.dev` | `gpxexporter-naiklabs` | Live |
-| Crossword Generator | — | Docker self-hosted | Live (Docker) |
-| HA House Bible | — | — | Private, no public page |
+| Project | Subdomain | CF Project Name | Status | JTBD | PR/FAQ |
+|---|---|---|---|---|---|
+| Inaugural Parkrun | `inauguralparkrun.naiklabs.dev` | `inauguralparkrun-naiklabs` | Live | ✅ | — |
+| Mindle | `mindle.naiklabs.dev` | `mindle-naiklabs` | Not started | ✅ | ✅ |
+| Puffer Properties | `pufferproperties.co.uk` | *(separate)* | Live | ✅ | ✅ |
+| Meal Planner | `mealplanner.naiklabs.dev` | `mealplanner-naiklabs` | Not started | ✅ | ✅ |
+| GPX Exporter | `gpxexporter.naiklabs.dev` | `gpxexporter-naiklabs` | Live | ✅ (in this repo) | — |
+| Crossword Generator | — | Docker self-hosted | Live (Docker) | ✅ | ✅ |
+| HA House Bible | — | — | Private, no public page | ✅ (in this repo) | — |
 
 ---
 
@@ -767,7 +807,7 @@ For Naik Labs projects, use **Search campaigns**:
 
 1. New campaign → Leads or Website traffic → Search
 2. Daily budget: $2-5/day to test
-3. Keywords per project:
+3. Keywords per project (start from each JTBD's search keywords):
 
 | Project | Keywords |
 |---|---|
@@ -1141,7 +1181,7 @@ text `#ECF1ED`, dim text `#8A968F`, accent `#b5432a`.
 
 **The beats, in order — one `<Sequence>` each:**
 
-1. **0–105** (3.5s) — The problem: *"[one-line problem statement]"*
+1. **0–105** (3.5s) — The problem: *"[the problem line from the project's JTBD.md]"*
 2. **105–330** (7.5s) — The answer: *"[Project Name]"*, tagline
 3. **330–600** (9s) — Hero beat: [describe the key visual]
 4. **600–810** (7s) — How it works: three stacked rows, staggered in
@@ -1177,7 +1217,10 @@ Stagger list items by ~11 frames. Nothing under 24px at this resolution.
 
 ### Required
 
-- [ ] Build project page (`index.html`)
+- [ ] Write `docs/JTBD.md` (executive summary + marketing kit) in the project repo
+- [ ] Bigger project? Write `docs/PRFAQ.md` too
+- [ ] README opens with the job; repo `CLAUDE.md` has the "Job to be done" section
+- [ ] Build project page (`index.html`), with tagline, job and pitch taken from the JTBD
 - [ ] Generate OG image (1200x630 PNG)
 - [ ] Run `preflight.sh`
 - [ ] Deploy to Cloudflare Pages
