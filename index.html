@@ -195,7 +195,7 @@
     .section-num {
       font-family: var(--font-mono);
       font-size: var(--size-small);
-      color: var(--accent);
+      color: var(--text-muted);
       margin-right: 14px;
     }
 
@@ -303,8 +303,8 @@
     }
 
     .status-dot.shipped { background: #7fd6a2; }
-    .status-dot.in-progress { background: var(--accent); }
-    .status-dot.coming-soon { background: transparent; box-shadow: inset 0 0 0 2px #a9d8f0; }
+    .status-dot.in-progress { background: var(--text); }
+    .status-dot.coming-soon { background: transparent; box-shadow: inset 0 0 0 2px var(--text-muted); }
     .status-dot.archived { background: #8a8578; }
 
     .project-desc {
@@ -394,7 +394,7 @@
       font-family: var(--font-mono);
       font-size: var(--size-small);
       letter-spacing: 0;
-      color: var(--accent);
+      color: var(--text-muted);
       margin-top: 48px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
