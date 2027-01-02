@@ -53,15 +53,21 @@ The same colours on every product. None gets its own accent.
 
 | Name | Hex | Use |
 |---|---|---|
-| Claret | `#6B1232` | website pages, app bars, main buttons, text on light |
+| Claret | `#6B1232` | website pages, app bars, main buttons and links on light |
 | Claret card, line | `#7D1B40`, `#93385A` | cards and lines on claret |
 | Sky | `#A9D8F0` | icon shapes; links and main buttons on claret |
+| Quiet pink | `#E0BFCC`, `#A9B1BB` at night | taglines and quiet text on claret |
 | Lamp | `#FFC83D` | the lit lid or eye, on claret or night, and nothing else |
+| Field edge | `#8F7A82`, `#737C88` at night | borders of fields and checkboxes |
 | Cloud | `#F3FAFD` | app pages, text on claret |
 | Night, card, line | `#14161A`, `#1F2228`, `#323842` | dark mode |
 | Warning | `#8A4600`, `#F0A35E` at night | |
 | Error | `#B3261E`, `#FF9B94` at night | |
 
+- **Colour means tap.** In the work area, claret is only for buttons, links and selected controls. On claret, sky is only for links, the main button, the current tab, focus rings and the mark. Headings, decorative icons and boxes stay neutral. Warnings, errors and chart data are exceptions. So is the claret backdrop.
+- Links inside text are always underlined. Claret is too close to the text colour to stand out alone.
+- Field and checkbox edges stand out at least 3:1 from what's behind them: `#8F7A82` by day, `#737C88` at night. Card edges can stay faint.
+- One exception: in a dense grid of writing boxes, like Sharpener's week, edges can stay faint until someone points at or types in a box. Every box still needs a visible label or row and column headings.
 - Websites go claret edge to edge. Apps people work in keep a claret bar and put the work on cloud, so long lists stay easy to read.
 - At night, pages go near-black. Main buttons stay claret and links turn sky.
 - Never set text in yellow, or in sky on cloud.
@@ -93,6 +99,13 @@ For phone and web alike:
 6. **Plain names.** "Weights", not "WeightTraining".
 7. **Nothing by hover or colour alone.** Print the value.
 8. **Design every state:** loading, empty, error, out of date, full.
+9. **Errors help.** Never show one while someone is still typing. Put it beside the field, say how to fix it, keep what they typed, and clear it once it's right.
+10. **Tell everyone.** Screen readers hear saving, saved and failed too (`role="status"`), without the focus moving.
+11. **No tour.** Open on the real thing. Give one hint, where and when it's first needed.
+12. **Easy sign-in.** People can paste passwords and codes, and password managers can fill them. Never ask for the same thing twice in a task.
+13. **No drag-only.** Anything you can drag also works with taps.
+14. **Earn the notification.** Ask only after someone does something that needs one. Say what they'll get, and make it as easy to stop.
+15. **Say what AI did.** "AI read this total. Check it." beats an "AI" badge. Let people correct it. (Our judgement: the evidence is thin.)
 
 - **Phone:** designed first. One column, clear of the notch and home bar, 3 to 5 main places in a bottom bar, and tables become lists.
 - **Web:** two columns from 840 px, lines under 80 characters, and everything works from the keyboard.

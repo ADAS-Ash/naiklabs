@@ -13,6 +13,7 @@ Change how it looks and reads, not how it works. Where the app breaks a rule in 
 
 1. **Tokens.** Replace the values, keep the app's own variable names. Most of the app follows by itself.
 2. **Split the accent.** Old apps often use one accent for links, borders and button backgrounds. At night links go sky but buttons stay claret, so give buttons their own `--action`, `--action-hover` and `--action-line`.
+   Then take the accent off anything you can't tap: headings, decorative icons, boxes and the tagline.
 3. **The bar.** If the header sits inside a narrow column, colour the full width without changing the layout:
 
    ```css
